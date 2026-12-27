@@ -5,9 +5,9 @@
 | Módulo | `HelpFlow_Foundation` (Service Module) |
 | Visibilidade e tipo | Server Action **pública** (`Public = Yes`), **não** é Function (`Is Function = No`) |
 | Elemento | Server Action pública `Foundation_LogEvent` |
-| Estado observado | Enviada ao servidor em 18/12/2026 20:24; inspeção em 22/12/2026, Service Studio 11.55.102 |
+| Estado observado | Enviada ao servidor em 18/12/2026 20:24; contrato inspecionado em 22/12/2026, Service Studio 11.55.102. Não houve nova inspeção do fluxo do Foundation na F4.7.8 (26/12/2026). |
 | Consumidores | `HelpFlow_Core` (9 pontos de uso; ver seção 8) |
-| Fonte de verdade | Auditoria F4.6.4.1 (leitura do fluxo real no Service Studio), complementada pelos relatórios F.1.3, F.1.4.1 e F.1.6 do histórico. Não foi executada a ação para validar o comportamento em tempo de execução. |
+| Fonte de verdade | Auditoria F4.6.4.1 (leitura do fluxo real no Service Studio), complementada pelos relatórios F.1.3, F.1.4.1 e F.1.6 do histórico. Não foi executada a ação para validar o comportamento em tempo de execução; a F4.7.8 não alterou nem revalidou este contrato. |
 | Base do documento | Exclusivamente o fluxo real e os consumidores observados. Itens de convenção e de recomendação estão separados e **não fazem parte do contrato implementado**. |
 
 Legenda: **[Impl.]** comportamento implementado · **[Conv.]** convenção observada nos consumidores · **[Rec.]** recomendação futura, fora do contrato.
@@ -159,3 +159,12 @@ A especificação da Etapa 1.2 previa **truncar** `Message` e `Context` nos limi
 
 ## 12. Escopo e integridade da inspeção
 A inspeção que originou este contrato foi somente de leitura: abertura do fluxo e dos nós, leitura de expressões nos editores (fechados sem alteração) e Find Usages (sem substituição). Nenhum elemento foi alterado, salvo ou publicado.
+
+## 13. Situação documental em 26/12/2026
+
+As etapas F4.7.8.28–29 não identificaram necessidade de alterar o contrato `Foundation_LogEvent`. A F4.7.8.29 inspecionou somente as dependências do `HelpFlow_Interface`; não abriu o `HelpFlow_Core` nem o `HelpFlow_Foundation`. Portanto:
+
+- A existência da ação pública e os nove consumidores continuam documentados com base na inspeção de 22/12/2026.
+- A relação Core → Foundation não foi revalidada em 26/12/2026.
+- Não há evidência de mudança na assinatura ou no comportamento de `Foundation_LogEvent` durante a F4.7.8.
+- Este contrato permanece a referência técnica disponível, mas seus detalhes não devem ser apresentados como uma nova auditoria realizada em 26/12.

@@ -2,7 +2,7 @@
 
 Este documento é **apenas um índice de referência**. Os nomes abaixo são os nomes reais dos arquivos identificados durante o levantamento documental; nenhum deles foi movido, renomeado, excluído ou duplicado por este índice.
 
-> **Localização:** este índice registra os nomes de arquivos identificados durante o levantamento documental do projeto. **Os relatórios históricos não estão armazenados neste repositório**, e a inclusão de um nome no índice **não significa** que o arquivo esteja disponível aqui. A localização original dos documentos **não foi confirmada**. Datas não são informadas porque a data de modificação dos arquivos não foi tratada como fonte confiável; quando um título cita data ou versão, ela consta no próprio relatório.
+> **Localização:** este índice registra os nomes de arquivos identificados durante o levantamento documental do projeto. **Os relatórios históricos não estão armazenados neste repositório**, e a inclusão de um nome no índice **não significa** que o arquivo esteja disponível aqui. A localização original dos documentos **não foi confirmada**. Datas não são inferidas pela data de modificação; quando a etapa ou o relatório informa uma data, ela consta no próprio relatório. O índice foi atualizado em 26/12/2026 para registrar a série F4.7.8.
 
 > **Regra de leitura:** os relatórios são registros do que foi observado em cada etapa e podem estar superados por etapas posteriores. O estado atual está em [`../arquitetura/visao-geral.md`](../arquitetura/visao-geral.md); as divergências conhecidas estão em [`../arquitetura/decisoes.md`](../arquitetura/decisoes.md).
 
@@ -196,3 +196,27 @@ Grupo acrescentado à organização inicialmente prevista, porque existem relat�
 ## 8. Compilações
 
 - `Relatorio_Consolidado_Geral_HelpFlow.md` (compilação de relatórios; não substitui os originais)
+
+## 9. Evolução técnica e homologação — F4.7.8
+
+A série F4.7.8 foi acompanhada no histórico desta conversa. Os identificadores e descrições abaixo servem como índice cronológico; **os nomes exatos dos arquivos originais desses relatórios não foram fornecidos nos cinco documentos recebidos**, portanto não são presumidos aqui.
+
+| Etapa | Conteúdo registrado |
+|---|---|
+| F4.7.8.10 | Auditoria de segurança e publicação; identificação de pontos de atenção em autorização, consulta e salvamento. |
+| F4.7.8.11 | Homologação de acesso a chamados de grupos inativos; aprovada após correção e publicação do Core. |
+| F4.7.8.12–13 | Auditoria de consistência e consolidação do plano de correção. |
+| F4.7.8.14–17 | Correções no Core, histórico estruturado, integração com Interface e dados de elegibilidade do responsável. |
+| F4.7.8.18 | Homologação parcial; atribuição, histórico e concorrência parcialmente aprovados; defeitos D1 identificados. |
+| F4.7.8.19–21 | Diagnóstico D1, correção em memória e auditoria estática de consistência. |
+| F4.7.8.22–23 | Publicação da correção D1 e homologação runtime; D1 reprovada, com D2 identificado. |
+| F4.7.8.24–25 | Correção D2 em memória e auditoria do login; D2 aprovada em runtime dentro das limitações registradas. |
+| F4.7.8.26–27 | Correção do redirecionamento de login, publicação e homologação confirmada pelo usuário. |
+| F4.7.8.28 | Auditoria final somente de leitura; parecer de encerramento com ressalvas. |
+| F4.7.8.29 | Verificação final das dependências Interface → Core; atualizada, sem incompatibilidade ativa identificada. |
+
+### Síntese do encerramento
+
+A F4.7.8 foi encerrada em 26/12/2026 com ressalvas documentadas. A F4.7.8.11 aprovou a proteção de chamados de grupos inativos; a F4.7.8.25 aprovou D2 dentro das limitações registradas; a correção de login foi publicada e homologada conforme confirmação do usuário; a F4.7.8.28 consolidou a auditoria final; e a F4.7.8.29 confirmou dependências Interface → Core atualizadas, sem incompatibilidade ativa identificada.
+
+Ressalvas: ciclo completo do histórico e parte dos cenários de segurança não foram reexecutados integralmente; Core → Foundation não foi revalidado na auditoria final; resolução do aviso `Potential Incompatible Consumer` foi inferida pelo estado limpo atual, sem registro explícito; histórico completo de publicações não foi consultado. A auditoria F4.7.8.28 registrou exposição incidental de títulos de chamados protegidos (#27–#29) na listagem, sem abertura ou alteração desses chamados.
