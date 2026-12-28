@@ -219,6 +219,14 @@ Os passos abaixo são um roteiro de demonstração. Execute operações de escri
 - A disponibilidade de cada ação depende do perfil, do estado do chamado e da elegibilidade do usuário.
 - A publicação confirmada na consolidação técnica é a versão **91 do `HelpFlow_Interface`**, em 27/12/2026. Core e Foundation não foram republicados nessa operação.
 
+### Arquivos OMLs
+
+Os arquivos OMLs de cada módulos estão presentes [aqui](./docs/omls). Caso precise importar no seu próprio OutSystems, siga as intruções:
+
+- Faça login na sua área pessoal de trabalho no OutSystems 11.
+- No menu, selecione envioronment e seguida clique em open file.
+- Selecione o arquivo oml e conclua a importação.
+
 ## 10. Acessibilidade e uso responsável
 
 Foram realizadas revisões de labels, nomes acessíveis, foco visível, navegação por teclado, estrutura de títulos e filtros. A homologação confirmou melhorias em runtime, incluindo foco visível e opções traduzidas dos filtros do Dashboard.
@@ -247,6 +255,8 @@ Para manter os caminhos deste README organizados, crie a pasta `./images/` no re
 O projeto possui um documento de **Análise e Discussões** que registra o problema, as decisões de arquitetura, a modelagem, as regras de negócio, a automação e as evidências de homologação. Consulte esse material para conhecer o detalhamento técnico e as ressalvas das auditorias.
 
 [Acesse aqui.](./docs/analises_e_discussões.md)
+
+Vídeo de Demonstração no YouTube: https://www.youtube.com/watch?v=3DDT6Pc7nA0
 
 ---
 

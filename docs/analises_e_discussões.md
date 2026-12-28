@@ -426,7 +426,7 @@ O resultado é uma aplicação de gestão de chamados estruturada em módulos, c
 
 - Repositório GitHub: https://github.com/osmarsalesjr/the-help-flow-project
 - Portal HelpFlow: https://personal-mrjfaac9.outsystemscloud.com/HelpFlow_Interface/
-- Vídeo de demonstração no YouTube:
+- Vídeo de demonstração no YouTube: https://www.youtube.com/watch?v=3DDT6Pc7nA0
 
 ### Fontes indicadas no enunciado
 
