@@ -58,6 +58,8 @@ HelpFlow_Interface
  HelpFlow_Foundation
 ```
 
+![Arquitetura HelpFlow](https://1drv.ms/i/c/c417189aeed0f9d1/IQS-eqyPa2PPRY7tgvzplE70AZ9mrY1GwrrKD2c6ueyOrx8?width=770&height=427)
+
 A Interface não referencia diretamente a Foundation. O Core concentra as regras de negócio e utiliza a Foundation para uma responsabilidade técnica compartilhada.
 
 ### 2.1 HelpFlow_Interface
@@ -133,6 +135,8 @@ O modelo foi organizado em torno da entidade `Ticket`, complementada por entidad
 - `TicketHistoryChange`;
 - `TicketComment`;
 - Entidades estáticas `TicketImpact`, `TicketPriority`, `TicketStatus` e `TicketUrgency`.
+
+![Diagrama Entidade Relacionamento](https://1drv.ms/i/c/c417189aeed0f9d1/IQTe7v1AgNW1R4xRaHTD8hPPAf_Edya-ZfW-mfvYWDQXVng?width=850&height=367)
 
 Os usuários e seus identificadores são integrados ao mecanismo de usuários da plataforma OutSystems.
 
@@ -418,15 +422,11 @@ O resultado é uma aplicação de gestão de chamados estruturada em módulos, c
 
 ---
 
-## 9. Referências e documentos de apoio
+## 9. Artefatos gerados no projeto
 
-- **Enunciado do trabalho — `TRABALHO.pdf`:** orientações da disciplina para a aplicação Low-Code, arquitetura Interface/Core/Foundation, automação ou IA, Forge, visualização de dados, acessibilidade e entregáveis.
-- **Auditoria Técnica Geral — Parte 1:** inventário dos módulos, arquitetura, ações, transações, modelo parcial, CSS e achados iniciais.
-- **Auditoria Técnica Geral — Parte 2:** leitura aprofundada de `AssignTicket`, `ValidateStatusTransition` e escopo por perfil de `GetAuthorizedTickets`.
-- **Auditoria Técnica Geral — Parte 3:** confirmação do fluxo de histórico, papéis por tela e estrutura do Dashboard.
-- **Auditoria Técnica Geral — FINAL e itens complementares 2.9.x:** consolidação das regras, versionamento, histórico, elegibilidade, integridade transacional e limitações estáticas/runtime.
-- **Relatórios de acessibilidade e homologação R1/R2:** evidências de navegação, labels, foco, perfis, fluxos funcionais e ressalvas de runtime.
-- **Auditoria do Service Center — 27/12/2026:** confirmação da versão 91 publicada do `HelpFlow_Interface`.
+- Repositório GitHub: https://github.com/osmarsalesjr/the-help-flow-project
+- Portal HelpFlow: https://personal-mrjfaac9.outsystemscloud.com/HelpFlow_Interface/
+- Vídeo de demonstração no YouTube:
 
 ### Fontes indicadas no enunciado
 
@@ -437,4 +437,3 @@ O resultado é uma aplicação de gestão de chamados estruturada em módulos, c
 
 ---
 
-**Nota de precisão:** este documento descreve decisões e evidências do HelpFlow conforme os relatórios de desenvolvimento e auditoria disponíveis até 27/12/2026. Onde uma propriedade, teste ou comportamento não foi comprovado, a limitação foi explicitada em vez de ser apresentada como funcionalidade concluída.

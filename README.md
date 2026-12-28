@@ -2,9 +2,9 @@
 
 Aplicação web desenvolvida em **OutSystems 11 (Reactive Web)** para centralizar a abertura, classificação, atribuição e acompanhamento de chamados internos. O projeto foi organizado em módulos com responsabilidades separadas, regras de negócio centralizadas no servidor e automações determinísticas para apoiar o fluxo de atendimento.
 
-> **Demonstração:** [Inserir aqui o link público da aplicação]
+> **Demonstração:** https://personal-mrjfaac9.outsystemscloud.com/HelpFlow_Interface/
 >
-> **Repositório:** [Inserir aqui o link deste repositório, se aplicável]
+> **Repositório:** https://github.com/osmarsalesjr/the-help-flow-project
 
 ---
 
@@ -63,7 +63,7 @@ A solução foi dividida em três módulos, seguindo a direção de dependência
 **Espaço reservado para imagem — diagrama geral da arquitetura:**
 
 <!-- Substitua o caminho abaixo pelo arquivo de imagem do diagrama geral. -->
-![Diagrama geral da arquitetura HelpFlow](docs/images/arquitetura-geral.png)
+![Diagrama geral da arquitetura HelpFlow](./images/arquitetura_canvas_helpflow.png)
 
 ### 4.2 HelpFlow_Interface
 
@@ -80,11 +80,6 @@ Telas identificadas no projeto:
 
 A Interface coleta entradas, apresenta resultados e consome as ações disponibilizadas pelo Core. As validações de interface melhoram a experiência, mas não substituem as verificações de negócio e segurança executadas no servidor.
 
-**Espaço reservado para imagem — módulo Interface / telas da aplicação:**
-
-<!-- Substitua o caminho abaixo pelo print ou diagrama do módulo Interface. -->
-![HelpFlow Interface — telas e componentes](docs/images/arquitetura-interface.png)
-
 ### 4.3 HelpFlow_Core
 
 Módulo responsável pelo domínio, pelas entidades, pela persistência e pelas regras de negócio. Entre as ações identificadas estão:
@@ -100,21 +95,11 @@ Módulo responsável pelo domínio, pelas entidades, pela persistência e pelas 
 
 O Core aplica verificações de perfil, escopo, elegibilidade, transição de status e versão antes das operações de negócio. Ações auxiliares de persistência e histórico permanecem internas quando não devem ser chamadas diretamente pela Interface.
 
-**Espaço reservado para imagem — módulo Core / regras e ações:**
-
-<!-- Substitua o caminho abaixo pelo print ou diagrama do módulo Core. -->
-![HelpFlow Core — entidades e ações de negócio](docs/images/arquitetura-core.png)
-
 ### 4.4 HelpFlow_Foundation
 
 Módulo de responsabilidade técnica compartilhada, sem regras específicas do domínio de chamados. Contém a Server Action `Foundation_LogEvent`, que recebe informações como módulo e ação de origem, severidade, mensagem e contexto, e utiliza `Log_Message` da plataforma.
 
 A falha de logging é tratada para não interromper a operação de negócio.
-
-**Espaço reservado para imagem — módulo Foundation / logging:**
-
-<!-- Substitua o caminho abaixo pelo print ou diagrama do módulo Foundation. -->
-![HelpFlow Foundation — serviço técnico de logging](docs/images/arquitetura-foundation.png)
 
 ## 5. Modelagem de dados
 
@@ -140,7 +125,7 @@ A entidade `Ticket` reúne, entre outros, os atributos `Title`, `Description`, `
 **Espaço reservado para imagem — diagrama do modelo de dados:**
 
 <!-- Substitua o caminho abaixo pelo diagrama de entidades e relacionamentos. -->
-![Modelo de dados do HelpFlow](docs/images/modelo-dados.png)
+![Modelo de dados do HelpFlow](./images/der.png)
 
 ## 6. Automação
 
@@ -178,28 +163,28 @@ Adicione nesta seção capturas de tela da aplicação publicada. Recomenda-se i
 
 ### Dashboard
 
-<!-- Adicione o print em docs/images/dashboard.png. -->
-![Dashboard do HelpFlow](docs/images/dashboard.png)
+<!-- Adicione o print em ./images/hf_dashboard.png. -->
+![Dashboard do HelpFlow](./images/df_dashboard.png)
 
 ### Listagem de chamados
 
-<!-- Adicione o print em docs/images/lista-chamados.png. -->
-![Listagem de chamados](docs/images/lista-chamados.png)
+<!-- Adicione o print em ./images/df_chamados.png. -->
+![Listagem de chamados](./images/df_chamados.png)
 
 ### Detalhes do chamado
 
-<!-- Adicione o print em docs/images/detalhes-chamado.png. -->
-![Detalhes de um chamado](docs/images/detalhes-chamado.png)
+<!-- Adicione o print em ./images/hf_detalhes_chamado.png. -->
+![Detalhes de um chamado](./images/hf_detalhes_chamado.png)
 
 ### Abertura ou edição de chamado
 
-<!-- Adicione o print em docs/images/formulario-chamado.png. -->
-![Formulário de chamado](docs/images/formulario-chamado.png)
+<!-- Adicione o print em ./images/hf_criar_chamado.png. -->
+![Formulário de chamado](./images/hf_criar_chamado.png)
 
 ### Gestão de grupos
 
-<!-- Adicione o print em docs/images/grupos-suporte.png. -->
-![Gestão de grupos de suporte](docs/images/grupos-suporte.png)
+<!-- Adicione o print em ./images/hf_grupos_suporte.png -->
+![Gestão de grupos de suporte](./images/hf_grupos_suporte.png)
 
 > Os caminhos acima são espaços reservados. Inclua os arquivos correspondentes no repositório para que as imagens sejam exibidas no GitHub.
 
@@ -207,7 +192,7 @@ Adicione nesta seção capturas de tela da aplicação publicada. Recomenda-se i
 
 ### Acesso à aplicação
 
-1. Abra o endereço publicado: **[Inserir link público da aplicação]**.
+1. Abra o endereço publicado: **https://personal-mrjfaac9.outsystemscloud.com/HelpFlow_Interface/**.
 2. Entre com uma conta de teste disponibilizada para a avaliação.
 3. Utilize uma conta correspondente ao perfil que deseja validar: Solicitante, Atendente ou Gestor.
 
@@ -255,26 +240,13 @@ Essas limitações são registradas para diferenciar funcionalidades implementad
 
 ## 12. Organização sugerida dos arquivos de imagem
 
-Para manter os caminhos deste README organizados, crie a pasta `docs/images/` no repositório e adicione os arquivos abaixo:
-
-```text
-docs/
-└── images/
-    ├── arquitetura-geral.png
-    ├── arquitetura-interface.png
-    ├── arquitetura-core.png
-    ├── arquitetura-foundation.png
-    ├── modelo-dados.png
-    ├── dashboard.png
-    ├── lista-chamados.png
-    ├── detalhes-chamado.png
-    ├── formulario-chamado.png
-    └── grupos-suporte.png
-```
+Para manter os caminhos deste README organizados, crie a pasta `./images/` no repositório e adicione os arquivos abaixo:
 
 ## 13. Documentação complementar
 
 O projeto possui um documento de **Análise e Discussões** que registra o problema, as decisões de arquitetura, a modelagem, as regras de negócio, a automação e as evidências de homologação. Consulte esse material para conhecer o detalhamento técnico e as ressalvas das auditorias.
+
+[Acesse aqui.](./docs/analises_e_discussões.md)
 
 ---
 
