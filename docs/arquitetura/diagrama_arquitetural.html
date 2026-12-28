@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>HelpFlow — Diagrama Arquitetural (Architecture Canvas)</title>
+<style>
+body{font-family:system-ui,Segoe UI,sans-serif;margin:24px;color:#1f2430;max-width:1000px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin-top:28px}
+p,li,td,th{font-size:13.5px;line-height:1.5}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #d5d8e0;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f2f3f7}
+.ok{color:#1a7f37;font-weight:600}.warn{color:#9a6700;font-weight:600}
+svg text{font-family:system-ui,Segoe UI,sans-serif}
+</style></head><body>
+<h1>HelpFlow — Arquitetura em camadas (Architecture Canvas, OutSystems 11)</h1>
+<p>Dependências lidas no Service Center (aba Dependencies de cada módulo, ambiente Personal, Platform Server 11.42.1). As setas apontam do consumidor para o produtor.</p>
+
+<svg viewBox="0 0 960 620" width="100%" role="img" aria-label="Diagrama de camadas do HelpFlow">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#3b4252"/></marker>
+    <marker id="g" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#8a91a3"/></marker>
+  </defs>
+  <!-- layers -->
+  <rect x="20" y="20" width="920" height="170" rx="10" fill="#eaf2ff" stroke="#9db8e8"/>
+  <text x="36" y="44" font-size="14" font-weight="700" fill="#1d4ba3">CAMADA END-USER — interface e processos para o usuário</text>
+  <rect x="20" y="210" width="920" height="170" rx="10" fill="#eaf7ee" stroke="#9fd0ab"/>
+  <text x="36" y="234" font-size="14" font-weight="700" fill="#1f6b36">CAMADA CORE — serviços reutilizáveis sobre conceitos de negócio</text>
+  <rect x="20" y="400" width="920" height="120" rx="10" fill="#fff4e5" stroke="#e5c28a"/>
+  <text x="36" y="424" font-size="14" font-weight="700" fill="#8a5a00">CAMADA FOUNDATION — recursos técnicos, independentes do negócio</text>
+  <rect x="20" y="540" width="920" height="70" rx="10" fill="#f1f2f5" stroke="#c4c8d2" stroke-dasharray="5 4"/>
+  <text x="36" y="562" font-size="13" font-weight="700" fill="#555">PLATAFORMA / COMPONENTES EXTERNOS (fora da fábrica HelpFlow)</text>
+
+  <!-- Interface -->
+  <rect x="60" y="62" width="400" height="108" rx="8" fill="#fff" stroke="#1d4ba3" stroke-width="2"/>
+  <text x="260" y="86" font-size="15" font-weight="700" text-anchor="middle">HelpFlow_Interface</text>
+  <text x="260" y="104" font-size="12" text-anchor="middle" fill="#444">Reactive Web App · "Interface web do sistema HelpFlow"</text>
+  <text x="260" y="124" font-size="12" text-anchor="middle" fill="#444">Telas: Dashboard, TicketList, TicketForm, TicketEdit…</text>
+  <text x="260" y="142" font-size="12" text-anchor="middle" fill="#444">Data Actions (GetFilterOptionsDA, GetDashboardSummaryDA)</text>
+  <text x="260" y="160" font-size="12" text-anchor="middle" fill="#444">Client Actions, listas de filtro traduzidas, tema/acessibilidade</text>
+  <rect x="500" y="62" width="420" height="108" rx="8" fill="#fff" stroke="#9db8e8" stroke-dasharray="6 4"/>
+  <text x="710" y="92" font-size="13" font-weight="700" text-anchor="middle" fill="#1d4ba3">Regra: um único módulo End-user</text>
+  <text x="710" y="112" font-size="12" text-anchor="middle" fill="#444">Sem referências laterais (End-user ↔ End-user)</text>
+  <text x="710" y="130" font-size="12" text-anchor="middle" fill="#444">Sem consumidores: "Consumers: No items to show"</text>
+  <text x="710" y="148" font-size="12" text-anchor="middle" fill="#444">Alterações autorizadas por padrão somente aqui</text>
+
+  <!-- Core -->
+  <rect x="60" y="252" width="560" height="112" rx="8" fill="#fff" stroke="#1f6b36" stroke-width="2"/>
+  <text x="340" y="276" font-size="15" font-weight="700" text-anchor="middle">HelpFlow_Core</text>
+  <text x="340" y="294" font-size="12" text-anchor="middle" fill="#444">"Regras de negócio e gerenciamento de chamados"</text>
+  <text x="340" y="314" font-size="12" text-anchor="middle" fill="#444">Entidades: Ticket, TicketComment, TicketHistory(+Change), Category,</text>
+  <text x="340" y="330" font-size="12" text-anchor="middle" fill="#444">SupportGroup, UserSupportGroup · Static: Status, Priority, Impact, Urgency</text>
+  <text x="340" y="348" font-size="12" text-anchor="middle" fill="#444">Server Actions (ex.: SaveTicketEdit, CalculateTicketPriority) · Estruturas públicas</text>
+  <rect x="660" y="252" width="260" height="112" rx="8" fill="#fff" stroke="#9fd0ab" stroke-dasharray="6 4"/>
+  <text x="790" y="280" font-size="12" font-weight="700" text-anchor="middle" fill="#1f6b36">Contrato exposto ao End-user</text>
+  <text x="790" y="300" font-size="11.5" text-anchor="middle" fill="#444">Entidades Public / Expose Read Only</text>
+  <text x="790" y="318" font-size="11.5" text-anchor="middle" fill="#444">Estruturas DashboardStatusOption,</text>
+  <text x="790" y="334" font-size="11.5" text-anchor="middle" fill="#444">DashboardPriorityOption (Id, Label, Order)</text>
+  <text x="790" y="352" font-size="11.5" text-anchor="middle" fill="#444">Regras de negócio ficam no Core</text>
+
+  <!-- Foundation -->
+  <rect x="60" y="440" width="560" height="64" rx="8" fill="#fff" stroke="#8a5a00" stroke-width="2"/>
+  <text x="340" y="464" font-size="15" font-weight="700" text-anchor="middle">HelpFlow_Foundation</text>
+  <text x="340" y="484" font-size="12" text-anchor="middle" fill="#444">"Recursos técnicos compartilhados do HelpFlow" · produtor apenas de (System)</text>
+  <rect x="660" y="440" width="260" height="64" rx="8" fill="#fff" stroke="#e5c28a" stroke-dasharray="6 4"/>
+  <text x="790" y="466" font-size="11.5" text-anchor="middle" fill="#444">Sem dependência de Core ou Interface</text>
+  <text x="790" y="484" font-size="11.5" text-anchor="middle" fill="#444">Único consumidor: HelpFlow_Core</text>
+
+  <!-- external -->
+  <g font-size="12" text-anchor="middle">
+    <rect x="60" y="572" width="120" height="28" rx="6" fill="#fff" stroke="#888"/><text x="120" y="591">(System)</text>
+    <rect x="200" y="572" width="120" height="28" rx="6" fill="#fff" stroke="#888"/><text x="260" y="591">Users</text>
+    <rect x="340" y="572" width="130" height="28" rx="6" fill="#fff" stroke="#888"/><text x="405" y="591">OutSystemsUI</text>
+    <rect x="490" y="572" width="140" height="28" rx="6" fill="#fff" stroke="#888"/><text x="560" y="591">OutSystemsCharts</text>
+    <rect x="650" y="572" width="140" height="28" rx="6" fill="#fff" stroke="#888"/><text x="720" y="591">OutSystemsMaps</text>
+  </g>
+
+  <!-- arrows -->
+  <line x1="300" y1="170" x2="300" y2="252" stroke="#3b4252" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="310" y="214" font-size="12" fill="#3b4252" font-weight="600">usa Core</text>
+  <line x1="340" y1="364" x2="340" y2="440" stroke="#3b4252" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="350" y="406" font-size="12" fill="#3b4252" font-weight="600">usa Foundation</text>
+  <!-- forbidden Interface->Foundation -->
+  <path d="M 90 170 C 30 260 30 400 90 440" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="26" y="312" font-size="22" fill="#c0392b" font-weight="700">✕</text>
+  <text x="50" y="330" font-size="11" fill="#c0392b" transform="rotate(-90 50 330)">Interface → Foundation: proibido (não existe)</text>
+  <!-- to externals -->
+  <path d="M 420 170 C 470 380 560 480 560 572" fill="none" stroke="#8a91a3" stroke-width="1.6" marker-end="url(#g)"/>
+  <path d="M 440 170 C 520 360 700 500 720 572" fill="none" stroke="#8a91a3" stroke-width="1.6" marker-end="url(#g)"/>
+  <path d="M 400 170 C 410 380 405 500 405 572" fill="none" stroke="#8a91a3" stroke-width="1.6" marker-end="url(#g)"/>
+  <path d="M 240 170 C 200 400 255 500 260 572" fill="none" stroke="#8a91a3" stroke-width="1.6" marker-end="url(#g)"/>
+  <path d="M 110 170 C 60 400 100 520 120 572" fill="none" stroke="#8a91a3" stroke-width="1.6" marker-end="url(#g)"/>
+  <line x1="150" y1="504" x2="130" y2="572" stroke="#8a91a3" stroke-width="1.6" marker-end="url(#g)"/>
+  <path d="M 70 364 C 40 450 60 540 100 572" fill="none" stroke="#8a91a3" stroke-width="1.6" marker-end="url(#g)"/>
+</svg>
+
+<h2>Dependências verificadas (Service Center)</h2>
+<table>
+<tr><th>Módulo</th><th>Produtores (usa)</th><th>Consumidores (é usado por)</th></tr>
+<tr><td>HelpFlow_Interface</td><td>HelpFlow_Core, OutSystemsCharts, OutSystemsMaps, OutSystemsUI, (System), Users</td><td>nenhum</td></tr>
+<tr><td>HelpFlow_Core</td><td>HelpFlow_Foundation, (System)</td><td>HelpFlow_Interface</td></tr>
+<tr><td>HelpFlow_Foundation</td><td>(System)</td><td>HelpFlow_Core</td></tr>
+</table>
+<p>Cada aplicação tem o mesmo nome do seu módulo (HelpFlow_Interface, HelpFlow_Core, HelpFlow_Foundation), então a aplicação herda a camada do módulo.</p>
+
+<h2>Conferência com as regras do Architecture Canvas</h2>
+<table>
+<tr><th>Regra (documentação OutSystems 11)</th><th>Situação no HelpFlow</th></tr>
+<tr><td>Sem referências para cima (módulo de camada inferior não consome camada superior)</td><td class="ok">Atendida: Foundation não referencia Core nem Interface; Core não referencia Interface.</td></tr>
+<tr><td>Sem referências laterais entre módulos End-user</td><td class="ok">Atendida: existe um único módulo End-user.</td></tr>
+<tr><td>Sem ciclos entre Core e Foundation</td><td class="ok">Atendida: dependência unidirecional Interface → Core → Foundation.</td></tr>
+<tr><td>Restrição própria do projeto: Interface não referencia Foundation diretamente</td><td class="ok">Atendida: Foundation não está entre os produtores da Interface. O Core faz a mediação.</td></tr>
+</table>
+
+<h2>Como cada camada foi pensada (a partir do histórico do projeto)</h2>
+<ul>
+<li><b>End-user (Interface):</b> concentra telas, navegação, acessibilidade, textos em português e a lógica puramente de apresentação. Exemplo recente: as listas traduzidas dos filtros do Dashboard (status e prioridade) foram feitas na Interface, por Client Action, com Id preservado e só o Label traduzido, sem criar query nova e sem alterar o Core.</li>
+<li><b>Core:</b> dono do modelo de dados de chamados e das regras de negócio (cálculo de prioridade, salvar edição com histórico, atribuição). Publica contrato para a Interface: entidades e estruturas públicas como DashboardStatusOption e DashboardPriorityOption.</li>
+<li><b>Foundation:</b> recursos técnicos compartilhados, sem conhecer o negócio de chamados. Só depende da plataforma e só tem o Core como consumidor.</li>
+<li><b>Ciclo de publicação:</b> a ordem natural é Foundation → Core → Interface. Mudanças só de apresentação publicam apenas a Interface (como na versão 91), sem republicar Core e Foundation.</li>
+</ul>
+
+<h2>Observações e limites da análise</h2>
+<ul>
+<li class="warn">OutSystemsMaps aparece como produtor da Interface. Não verifiquei se há uso real; se não houver, é uma dependência removível (limpeza, não é violação).</li>
+<li>O conteúdo interno do HelpFlow_Foundation não foi inspecionado elemento a elemento; sua função vem da descrição do módulo e do fato de depender só de (System).</li>
+<li>A atribuição de camada (End-user, Core, Foundation) segue o nome e o padrão de dependência; o Service Center não exibe a camada explicitamente (a ferramenta Discovery do Forge faria essa classificação automática).</li>
+<li>Os componentes externos (Users, OutSystemsUI, Charts, Maps) são tratados como plataforma/Forge e ficam fora das três camadas.</li>
+</ul>
+</body></html>
